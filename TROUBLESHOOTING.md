@@ -19,7 +19,8 @@ Last updated: 2026-12-17
 
 - Direct-IP phone entry `192.168.8.147:44591` appears as the connected device in Escrcpy.
 - Selecting it starts mirroring successfully.
-- Standalone (separate-window) mirroring can fill the window height using the current saved configuration.
+- **Standalone (separate-window) mirror height is fixed** by setting `--window-height` to `9999` in `~/.config/escrcpy/config.json` under `scrcpy.global`. This requests an intentionally oversized window height so the standalone mirror can use the full available screen height. The working `--window-width` is `1496`.
+- This configuration fix applies to the standalone mirror; it did **not** fix the embedded mirror height.
 - Unwanted TLS/mDNS-style `adb-...` entries are hidden from the Escrcpy device list.
 - Embedded mirroring still does not fill the available window height. This is the remaining known issue.
 
@@ -92,13 +93,13 @@ In `~/.config/escrcpy/config.json`:
   - `--turn-screen-off`: `true`
   - `--power-off-on-close`: `true`
   - `--window-width`: `1496`
-  - `--window-height`: `9999`
+  - `--window-height`: `9999` (**the specific standalone full-height fix**)
   - `--window-x`: `0`
   - `--window-y`: `0`
   - `--display-ime-policy`: `local`
   - `--no-audio`: `true`
 
-The user confirmed standalone mirror full-height behavior with the current setup. Preserve these settings unless a test specifically requires an isolated temporary change.
+The user confirmed standalone mirror full-height behavior with `--window-height: 9999`. Preserve this setting; do not mistake it for a fix to the embedded mirror.
 
 ## Working method for future changes
 
